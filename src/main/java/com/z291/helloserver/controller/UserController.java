@@ -1,36 +1,54 @@
-package com.z291.helloserver.controller; // 替换为你的实际包名
+package com.z291.helloserver.controller;
+
+import com.z291.helloserver.common.Result;
+import com.z291.helloserver.common.ResultCode;
 import com.z291.helloserver.entity.User;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * 用户RESTful接口控制器
- * 根路径：/api/users
- */
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
-    // 1. 查：根据ID获取用户信息 @PathVariable获取URL路径中的参数
-    @GetMapping("/{id}") // 原文档是(id)，修正为{id}
-    public String getUser(@PathVariable("id") Long id) {
-        return "查询成功,正在返回ID为" + id + "的用户信息";
+    @GetMapping("/{id}")
+    public Result<String> getUser(@PathVariable("id") Long id) {
+        // 改用error()方法，文案不变
+        if (id == null || id <= 0) {
+            return Result.error(ResultCode.ERROR);
+        }
+        String result = "查询成功,正在返回ID为" + id + "的用户信息";
+        return Result.success(result);
     }
 
-    // 2. 增：新增用户 @RequestBody接收JSON格式的请求体
     @PostMapping
-    public String createUser(@RequestBody User user) {
-        return "新增成功,接收到用户:" + user.getName() + ",年龄:" + user.getAge();
+    public Result<String> createUser(@RequestBody User user) {
+        if (user == null || user.getName() == null || user.getName().trim().isEmpty()) {
+            return Result.error(ResultCode.ERROR);
+        }
+        if (user.getAge() == null || user.getAge() <= 0 || user.getAge() > 150) {
+            return Result.error(ResultCode.ERROR);
+        }
+        String result = "新增成功,接收到用户:" + user.getName() + ",年龄:" + user.getAge();
+        return Result.success(result);
     }
 
-    // 3. 改：根据ID全量更新用户 组合@PathVariable和@RequestBody
     @PutMapping("/{id}")
-    public String updateUser(@PathVariable("id") Long id, @RequestBody User user) { // 补全缺失的user参数
-        return "更新成功,ID" + id + "的用户已修改为:" + user.getName();
+    public Result<String> updateUser(@PathVariable("id") Long id, @RequestBody User user) {
+        if (id == null || id <= 0) {
+            return Result.error(ResultCode.ERROR);
+        }
+        if (user == null || user.getName() == null || user.getName().trim().isEmpty()) {
+            return Result.error(ResultCode.ERROR);
+        }
+        String result = "更新成功,ID" + id + "的用户已修改为:" + user.getName();
+        return Result.success(result);
     }
 
-    // 4. 删：根据ID删除用户
     @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable("id") Long id) {
-        return "删除成功,已移除ID为" + id + "的用户";
+    public Result<String> deleteUser(@PathVariable("id") Long id) {
+        if (id == null || id <= 0) {
+            return Result.error(ResultCode.ERROR);
+        }
+        String result = "删除成功,已移除ID为" + id + "的用户";
+        return Result.success(result);
     }
 }
