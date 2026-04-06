@@ -4,6 +4,7 @@ import com.z291.helloserver.common.Result;
 import com.z291.helloserver.dto.UserDTO;
 
 public interface UserService {
-    Result<String> register(UserDTO dto);
-    Result<String> login(UserDTO dto);
+    Result<String> register(UserDTO userDTO);
+    Result<String> login(UserDTO userDTO);
+    Result<String> getUserById(Long id);
 }
