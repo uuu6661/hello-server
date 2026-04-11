@@ -1,5 +1,6 @@
 package com.z291.helloserver.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.z291.helloserver.common.Result;
 import com.z291.helloserver.common.ResultCode;
 import com.z291.helloserver.dto.UserDTO;
@@ -57,5 +58,15 @@ public class UserServiceImpl implements UserService {
             return Result.error(ResultCode.USER_NOT_EXIST);
         }
         return Result.success("查询成功：" + user.getUsername());
+    }
+
+    @Override
+    public Result<Object> getUserPage(Integer pageNum, Integer pageSize) {
+        // 构建分页参数
+        Page<User> pageParam = new Page<>(pageNum, pageSize);
+        // 执行分页查询
+        Page<User> resultPage = userMapper.selectPage(pageParam, null);
+        // 返回结果
+        return Result.success(resultPage);
     }
 }

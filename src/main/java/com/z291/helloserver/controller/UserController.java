@@ -30,4 +30,11 @@ public class UserController {
     public Result<String> test(@PathVariable Long id) {
         return Result.success("用户ID：" + id);
     }
+
+    @GetMapping("/page")
+    public Result<Object> getUserPage(
+            @RequestParam(defaultValue = "1") Integer pageNum,
+            @RequestParam(defaultValue = "5") Integer pageSize) {
+        return userService.getUserPage(pageNum, pageSize);
+    }
 }
